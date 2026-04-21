@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public API Playground | Explorer</title>
+    <meta name="description" content="A modern, responsive public API explorer featuring random dogs, jokes, users, and data.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="main-header">
+            <h1 id="main-title">Public API <span class="accent">Playground</span></h1>
+            <p class="subtitle">Explore the power of public APIs with real-time data.</p>
+        </header>
+
+        <div class="api-grid">
+            <!-- Dog Finder Card -->
+            <section class="api-card" id="dog-finder">
+                <div class="card-header">
+                    <i data-lucide="dog" class="icon"></i>
+                    <h2>Dog Finder</h2>
+                </div>
+                <div class="card-content">
+                    <div id="dog-display" class="media-container">
+                        <div class="placeholder">Click the button to find a dog!</div>
+                        <img id="dog-img" src="" alt="Random Dog" class="hidden">
+                        <div id="dog-loader" class="loader hidden"></div>
+                    </div>
+                    <div class="info-block">
+                        <span class="label">Breed:</span>
+                        <span id="breed-name" class="data-value">Not loaded</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button id="get-dog-btn" class="btn primary">Get Dog</button>
+                    <button id="copy-dog-url" class="btn secondary" title="Copy Image URL">
+                        <i data-lucide="copy"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Joke Generator Card -->
+            <section class="api-card" id="joke-generator">
+                <div class="card-header">
+                    <i data-lucide="laugh" class="icon"></i>
+                    <h2>Joke Generator</h2>
+                </div>
+                <div class="card-content">
+                    <div id="joke-display" class="text-container">
+                        <p class="placeholder">Need a laugh? Click below!</p>
+                        <div id="joke-loader" class="loader hidden"></div>
+                        <div id="joke-content" class="hidden">
+                            <p id="joke-setup" class="setup"></p>
+                            <p id="joke-punchline" class="punchline"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button id="get-joke-btn" class="btn primary">Get Joke</button>
+                    <button id="next-joke-btn" class="btn secondary">Next Joke</button>
+                </div>
+            </section>
+
+            <!-- Random User Card -->
+            <section class="api-card" id="user-profile">
+                <div class="card-header">
+                    <i data-lucide="user" class="icon"></i>
+                    <h2>User Profile</h2>
+                </div>
+                <div class="card-content">
+                    <div id="user-display" class="profile-container">
+                        <div class="placeholder">Generate a random profile</div>
+                        <div id="user-loader" class="loader hidden"></div>
+                        <div id="user-info" class="hidden">
+                            <img id="user-avatar" src="" alt="Profile Picture" class="avatar">
+                            <div class="user-details">
+                                <h3 id="user-name"></h3>
+                                <p id="user-email" class="subtext"></p>
+                                <p id="user-location" class="subtext"></p>
+                                <div class="badge-row">
+                                    <span id="user-age" class="badge"></span>
+                                    <span id="user-phone" class="badge"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button id="get-user-btn" class="btn primary">Get User</button>
+                </div>
+            </section>
+
+            <!-- Data Explorer Card -->
+            <section class="api-card" id="data-explorer">
+                <div class="card-header">
+                    <i data-lucide="database" class="icon"></i>
+                    <h2>Data Explorer</h2>
+                </div>
+                <div class="card-content">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-type="posts">Posts</button>
+                        <button class="tab-btn" data-type="comments">Comments</button>
+                    </div>
+                    <div id="data-display" class="data-container">
+                        <p class="placeholder">Explore JSONPlaceholder data</p>
+                        <div id="data-loader" class="loader hidden"></div>
+                        <div id="data-content" class="hidden">
+                            <h4 id="data-title"></h4>
+                            <p id="data-body"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button id="refresh-data-btn" class="btn primary">Refresh Data</button>
+                </div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <p>&copy; 2026 Public API Playground. Built with &hearts; and Antigravity.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
